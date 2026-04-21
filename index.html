@@ -900,7 +900,7 @@
   /* RECURSOS SECTION */
   .recursos-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 24px;
   }
 
@@ -975,6 +975,187 @@
     color: var(--cherry);
     font-style: italic;
     text-align: center;
+  }
+
+  /* PLANEJAMENTO SECTION */
+  .planning-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--merlot);
+    padding: 4px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    width: fit-content;
+  }
+
+  .planning-tab-btn {
+    padding: 10px 28px;
+    border: none;
+    background: transparent;
+    color: var(--champagne);
+    opacity: 0.5;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .planning-tab-btn.active {
+    background: var(--cherry);
+    opacity: 1;
+  }
+
+  .planning-tab-btn:hover { opacity: 0.8; }
+
+  .planning-tab-content { display: none; }
+  .planning-tab-content.active { display: block; }
+
+  /* NOTION WORKSPACE */
+  .notion-workspace {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .notion-page-card {
+    background: var(--ink-soft);
+    border: 1px solid rgba(127,15,28,0.3);
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .notion-page-card:hover {
+    border-color: var(--cherry);
+    box-shadow: 0 0 32px rgba(127,15,28,0.12);
+  }
+
+  .notion-page-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+
+  .notion-page-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--satin);
+    margin-bottom: 8px;
+  }
+
+  .notion-page-desc {
+    font-size: 13px;
+    color: var(--champagne);
+    opacity: 0.65;
+    line-height: 1.65;
+    margin-bottom: 18px;
+  }
+
+  .notion-props { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .notion-prop {
+    font-size: 11px;
+    background: rgba(127,15,28,0.18);
+    border: 1px solid rgba(127,15,28,0.35);
+    color: var(--champagne);
+    opacity: 0.85;
+    padding: 3px 11px;
+    border-radius: 20px;
+  }
+
+  .notion-setup-note {
+    margin-top: 32px;
+    padding: 20px 28px;
+    background: rgba(127,15,28,0.08);
+    border-left: 3px solid var(--cherry);
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: var(--champagne);
+    opacity: 0.75;
+    line-height: 1.7;
+  }
+
+  /* TRELLO BOARD */
+  .trello-board {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+  }
+
+  .trello-board::-webkit-scrollbar { height: 4px; }
+  .trello-board::-webkit-scrollbar-track { background: var(--merlot); }
+  .trello-board::-webkit-scrollbar-thumb { background: var(--cherry); border-radius: 2px; }
+
+  .trello-column {
+    flex: 0 0 210px;
+    background: rgba(38,5,5,0.55);
+    border: 1px solid rgba(127,15,28,0.22);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .trello-column-header {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cherry);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .trello-card-item {
+    background: var(--ink-soft);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-left: 3px solid rgba(127,15,28,0.5);
+    transition: border-color 0.2s;
+  }
+
+  .trello-card-item:hover { border-left-color: var(--cherry); }
+
+  .trello-card-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(127,15,28,0.28);
+    color: var(--champagne);
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin-bottom: 7px;
+  }
+
+  .trello-card-title {
+    font-size: 13px;
+    color: var(--satin);
+    line-height: 1.45;
+  }
+
+  .trello-card-meta {
+    font-size: 11px;
+    color: var(--champagne);
+    opacity: 0.45;
+    margin-top: 6px;
+  }
+
+  .trello-note {
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--champagne);
+    opacity: 0.55;
+    text-align: center;
+    font-style: italic;
+  }
+
+  @media (max-width: 768px) {
+    .notion-workspace { grid-template-columns: 1fr; }
+    .planning-tabs { width: 100%; flex-wrap: wrap; }
   }
 
   /* ABORDAGEM COMERCIAL */
@@ -1689,6 +1870,7 @@
     <li><a href="#carrossel">Carrossel</a></li>
     <li><a href="#prompts">Prompts</a></li>
     <li><a href="#recursos">Recursos</a></li>
+    <li><a href="#planejamento">Planejamento</a></li>
   </ul>
 </nav>
 
@@ -2478,9 +2660,188 @@
       <h3 class="recurso-title">Ferramenta de Corte do Carrossel</h3>
       <p class="recurso-desc">Depois de criar o carrossel infinito no Canva, use esta ferramenta para cortar e exportar cada slide separado. Baixe o zip e poste direto no Instagram.</p>
     </a>
+
+    <a href="https://notebooklm.google.com/notebook/42d9e18a-1ddf-4f3d-829a-9472c10a5999" target="_blank" rel="noopener" class="recurso-card">
+      <span class="recurso-icon">🧠</span>
+      <p class="recurso-label">Pesquisa com IA</p>
+      <h3 class="recurso-title">Notebook de Pesquisa — NotebookLM</h3>
+      <p class="recurso-desc">Curadoria de artigos científicos sobre nutrição hormonal feminina com respostas geradas por IA. Use para embasar roteiros com evidências e responder dúvidas frequentes das seguidoras.</p>
+      <div class="recurso-placeholder" style="border-color: var(--cherry); color: var(--cherry);">✓ Link ativo — clique para abrir</div>
+    </a>
   </div>
 
   </section>
+
+<!-- PLANEJAMENTO -->
+<section id="planejamento">
+  <div class="section-header">
+    <p class="section-eyebrow">09 — Planejamento</p>
+    <h2 class="section-title">Workspace Notion e <em>Calendário Editorial</em></h2>
+  </div>
+
+  <div class="planning-tabs">
+    <button class="planning-tab-btn active" onclick="showPlanningTab('notion')">Workspace Notion</button>
+    <button class="planning-tab-btn" onclick="showPlanningTab('trello')">Calendário Trello</button>
+  </div>
+
+  <!-- TAB: NOTION -->
+  <div class="planning-tab-content active" id="ptab-notion">
+    <div class="notion-workspace">
+
+      <div class="notion-page-card">
+        <span class="notion-page-icon">🏠</span>
+        <h3 class="notion-page-name">Dashboard Central</h3>
+        <p class="notion-page-desc">Página inicial com acesso rápido a todas as bases. Visão geral do que está em produção, o que foi publicado esta semana e as próximas ideias priorizadas.</p>
+        <div class="notion-props">
+          <span class="notion-prop">Acesso rápido</span>
+          <span class="notion-prop">Visão semanal</span>
+        </div>
+      </div>
+
+      <div class="notion-page-card">
+        <span class="notion-page-icon">💡</span>
+        <h3 class="notion-page-name">Banco de Ideias</h3>
+        <p class="notion-page-desc">Database para capturar e organizar todas as ideias de conteúdo. Use a visão de tabela para filtrar por pilar ou status, e a visão Kanban para priorizar.</p>
+        <div class="notion-props">
+          <span class="notion-prop">Tema</span>
+          <span class="notion-prop">Tipo</span>
+          <span class="notion-prop">Pilar</span>
+          <span class="notion-prop">Status</span>
+          <span class="notion-prop">Prioridade</span>
+        </div>
+      </div>
+
+      <div class="notion-page-card">
+        <span class="notion-page-icon">📝</span>
+        <h3 class="notion-page-name">Roteiros Prontos</h3>
+        <p class="notion-page-desc">Biblioteca de roteiros aprovados e já utilizados. Guarde os roteiros que tiveram bom resultado para reutilizar e adaptar em novas temporadas de conteúdo.</p>
+        <div class="notion-props">
+          <span class="notion-prop">Tema</span>
+          <span class="notion-prop">Formato</span>
+          <span class="notion-prop">Data</span>
+          <span class="notion-prop">Resultado</span>
+        </div>
+      </div>
+
+      <div class="notion-page-card">
+        <span class="notion-page-icon">📅</span>
+        <h3 class="notion-page-name">Calendário Editorial</h3>
+        <p class="notion-page-desc">Visão de calendário para planejar e acompanhar as postagens. Configure a visão de mês para ter uma leitura visual do mix de conteúdo por semana.</p>
+        <div class="notion-props">
+          <span class="notion-prop">Data de postagem</span>
+          <span class="notion-prop">Plataforma</span>
+          <span class="notion-prop">Status</span>
+          <span class="notion-prop">CTA</span>
+        </div>
+      </div>
+
+      <div class="notion-page-card">
+        <span class="notion-page-icon">📊</span>
+        <h3 class="notion-page-name">Métricas Instagram</h3>
+        <p class="notion-page-desc">Tracker semanal de desempenho. Registre alcance, engajamento e salvamentos de cada post para identificar os temas que mais ressoam com a sua audiência.</p>
+        <div class="notion-props">
+          <span class="notion-prop">Data</span>
+          <span class="notion-prop">Alcance</span>
+          <span class="notion-prop">Engajamento</span>
+          <span class="notion-prop">Salvamentos</span>
+          <span class="notion-prop">CTA resultado</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="notion-setup-note">
+      Para criar: acesse o Notion → crie uma página chamada <strong>Geovana Roca — Content Hub</strong> → adicione cada uma dessas páginas como subpáginas, criando um novo Database para as que têm propriedades listadas. Ative a visão de Calendário na página Editorial e a visão Kanban no Banco de Ideias.
+    </div>
+  </div>
+
+  <!-- TAB: TRELLO -->
+  <div class="planning-tab-content" id="ptab-trello">
+    <div class="trello-board">
+
+      <div class="trello-column">
+        <div class="trello-column-header">💡 Ideias</div>
+        <div class="trello-card-item">
+          <span class="trello-card-tag">Reels</span>
+          <div class="trello-card-title">Ferritina alta e cansaço crônico</div>
+          <div class="trello-card-meta">Pilar: Autoridade</div>
+        </div>
+        <div class="trello-card-item">
+          <span class="trello-card-tag">Carrossel</span>
+          <div class="trello-card-title">Menopausa e dieta: o que ninguém te conta</div>
+          <div class="trello-card-meta">Pilar: Atração</div>
+        </div>
+        <div class="trello-card-item">
+          <span class="trello-card-tag">Reels</span>
+          <div class="trello-card-title">Intestino e imunidade: a conexão real</div>
+          <div class="trello-card-meta">Pilar: Autoridade</div>
+        </div>
+      </div>
+
+      <div class="trello-column">
+        <div class="trello-column-header">📝 Em Produção</div>
+        <div class="trello-card-item">
+          <span class="trello-card-tag">Reels</span>
+          <div class="trello-card-title">Hidratação real: o mito da urina clara</div>
+          <div class="trello-card-meta">Roteiro em andamento</div>
+        </div>
+        <div class="trello-card-item">
+          <span class="trello-card-tag">Caption</span>
+          <div class="trello-card-title">Cortisol e acúmulo de gordura abdominal</div>
+          <div class="trello-card-meta">Copy em revisão</div>
+        </div>
+      </div>
+
+      <div class="trello-column">
+        <div class="trello-column-header">🔍 Revisão</div>
+        <div class="trello-card-item">
+          <span class="trello-card-tag">Reels</span>
+          <div class="trello-card-title">Hábitos vs dieta: qual dura mais?</div>
+          <div class="trello-card-meta">Aguardando aprovação</div>
+        </div>
+        <div class="trello-card-item">
+          <span class="trello-card-tag">Carrossel</span>
+          <div class="trello-card-title">5 sinais de que seu intestino está inflamado</div>
+          <div class="trello-card-meta">Revisão de design</div>
+        </div>
+      </div>
+
+      <div class="trello-column">
+        <div class="trello-column-header">📅 Agendado</div>
+        <div class="trello-card-item">
+          <span class="trello-card-tag">Reels</span>
+          <div class="trello-card-title">Além do cardápio: o que está te impedindo</div>
+          <div class="trello-card-meta">Sex · 18h</div>
+        </div>
+        <div class="trello-card-item">
+          <span class="trello-card-tag">Carrossel</span>
+          <div class="trello-card-title">Gisele Bündchen e a menopausa precoce</div>
+          <div class="trello-card-meta">Sáb · 10h</div>
+        </div>
+      </div>
+
+      <div class="trello-column">
+        <div class="trello-column-header">✅ Publicado</div>
+        <div class="trello-card-item">
+          <span class="trello-card-tag">Reels</span>
+          <div class="trello-card-title">Cortisol e barriga: a relação que você ignora</div>
+          <div class="trello-card-meta">3,2k alcance · 187 salv.</div>
+        </div>
+        <div class="trello-card-item">
+          <span class="trello-card-tag">Carrossel</span>
+          <div class="trello-card-title">Ferritina baixa e os sintomas que parecem outra coisa</div>
+          <div class="trello-card-meta">4,8k alcance · 312 salv.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="trello-note">
+      Para usar: acesse trello.com → crie um board chamado <strong>Calendário Editorial — Geovana Roca</strong> → crie as 5 listas acima → adicione os cards com os campos Tag, Título e Metadados como campos personalizados.
+    </p>
+  </div>
+
+</section>
 
 <!-- FOOTER -->
 <footer>
@@ -2497,6 +2858,14 @@
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
     document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // PLANNING TABS
+  function showPlanningTab(id) {
+    document.querySelectorAll('.planning-tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.planning-tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('ptab-' + id).classList.add('active');
     event.target.classList.add('active');
   }
 
@@ -2578,7 +2947,7 @@
     });
   }, { threshold: 0.1 });
 
-  document.querySelectorAll('.metodologia-card, .tipo-card, .gancho-bloco, .prompt-card, .recurso-card, .step-card').forEach(el => {
+  document.querySelectorAll('.metodologia-card, .tipo-card, .gancho-bloco, .prompt-card, .recurso-card, .step-card, .notion-page-card, .trello-card-item').forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(20px)';
     el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
