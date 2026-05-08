@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Journey — Inglês Americano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080d1a;
+  --bg2: #0f1628;
+  --bg3: #1a2340;
+  --blue: #2563eb;
+  --blue-light: #3b82f6;
+  --blue-pale: #1e3a6e;
+  --red: #dc2626;
+  --red-light: #ef4444;
+  --gold: #f59e0b;
+  --green: #22c55e;
+  --green-dark: #16a34a;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --border: #1e2f50;
+  --card: #111827;
+  --card2: #162035;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,13,26,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 1rem}
+.nav-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--text);display:flex;align-items:center;gap:8px}
+.nav-logo span{color:var(--blue-light)}
+.nav-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{padding:6px 12px;border-radius:8px;border:none;background:transparent;color:var(--text-muted);cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap;transition:all .2s}
+.nav-tab:hover{color:var(--text);background:var(--bg3)}
+.nav-tab.active{background:var(--blue);color:#fff}
+
+/* LAYOUT */
+main{padding-top:72px;min-height:100vh}
+.page{display:none;max-width:900px;margin:0 auto;padding:1.5rem 1rem}
+.page.active{display:block}
+
+/* SECTION HEADER */
+.section-header{margin-bottom:1.5rem}
+.section-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.section-sub{color:var(--text-muted);font-size:14px}
+
+/* CARDS / GRID */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;display:flex;flex-direction:column;gap:6px}
+.stat-label{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.stat-value{font-size:2rem;font-weight:800;line-height:1}
+.stat-value.blue{color:var(--blue-light)}
+.stat-value.green{color:var(--green)}
+.stat-value.gold{color:var(--gold)}
+.stat-value.red{color:var(--red-light)}
+.stat-sub{font-size:12px;color:var(--text-dim)}
+
+/* PROGRESS BAR */
+.progress-bar{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:4px 0}
+.progress-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--blue-light));transition:width .5s ease}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-weight:600;transition:all .15s;font-family:'Inter',sans-serif}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-light)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{background:var(--bg3);border-color:var(--blue)}
+.btn-green{background:var(--green-dark);color:#fff}
+.btn-green:hover{background:var(--green)}
+.btn-red{background:#7f1d1d;color:#fca5a5}
+.btn-red:hover{background:var(--red)}
+.btn-gold{background:#78350f;color:#fde68a}
+.btn-gold:hover{background:var(--gold);color:#1a0700}
+.btn-sm{padding:6px 12px;font-size:13px}
+
+/* FLASHCARD SECTION */
+.card-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap}
+.filter-btn{padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text-muted);cursor:pointer;font-size:12px;font-weight:500;transition:all .15s}
+.filter-btn.active{background:var(--blue-pale);border-color:var(--blue);color:var(--blue-light)}
+
+.flashcard-wrap{perspective:1000px;margin:0 auto 1.5rem;max-width:520px}
+.flashcard{width:100%;min-height:280px;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.flashcard.flipped{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:var(--shadow)}
+.card-back{transform:rotateY(180deg)}
+.card-level-badge{position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:var(--blue-pale);color:var(--blue-light);letter-spacing:.05em}
+.card-topic-badge{position:absolute;top:12px;right:12px;font-size:11px;color:var(--text-dim);padding:3px 8px;border-radius:4px;background:var(--bg3)}
+.card-english{font-size:2.2rem;font-weight:800;color:var(--text);margin-bottom:.5rem;line-height:1.2}
+.card-pronunciation{font-size:1rem;color:var(--blue-light);margin-bottom:.5rem;font-style:italic}
+.card-hint{font-size:13px;color:var(--text-dim);margin-top:.5rem}
+.card-portuguese{font-size:1.6rem;font-weight:700;color:var(--green);margin-bottom:.5rem}
+.card-example{font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:.75rem;margin-top:.5rem;line-height:1.5}
+.card-example strong{color:var(--text)}
+.card-notes{font-size:12px;color:var(--gold);margin-top:.5rem;font-style:italic}
+
+.rating-row{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.progress-info{text-align:center;font-size:13px;color:var(--text-muted);margin-bottom:.75rem}
+.progress-info span{color:var(--text);font-weight:600}
+
+.deck-empty{text-align:center;padding:3rem 1rem;color:var(--text-muted)}
+.deck-empty .big{font-size:3rem;margin-bottom:.5rem}
+.deck-empty h3{font-size:1.2rem;color:var(--text);margin-bottom:.5rem}
+
+/* STUDY PLAN */
+.plan-overview{display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.level-selector{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
+.level-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text-muted);cursor:pointer;font-size:13px;font-weight:600;transition:all .15s}
+.level-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.week-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:1rem;overflow:hidden}
+.week-header{padding:.9rem 1.2rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;transition:background .15s}
+.week-header:hover{background:var(--bg3)}
+.week-title-wrap{display:flex;align-items:center;gap:.75rem}
+.week-num{font-size:12px;font-weight:700;color:var(--blue-light);background:var(--blue-pale);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.week-title{font-weight:600;font-size:15px}
+.week-theme{font-size:12px;color:var(--text-muted)}
+.week-progress-wrap{display:flex;align-items:center;gap:.5rem;font-size:12px;color:var(--text-muted)}
+.week-body{display:none;border-top:1px solid var(--border)}
+.week-body.open{display:block}
+.day-row{padding:.75rem 1.2rem;display:flex;align-items:center;gap:.75rem;border-bottom:1px solid var(--border)}
+.day-row:last-child{border-bottom:none}
+.day-check{width:20px;height:20px;border-radius:5px;border:2px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.day-check.done{background:var(--green-dark);border-color:var(--green)}
+.day-check.done::after{content:'✓';font-size:12px;color:#fff;font-weight:700}
+.day-info{flex:1}
+.day-title{font-size:14px;font-weight:500}
+.day-meta{font-size:12px;color:var(--text-dim);display:flex;gap:.75rem;margin-top:2px}
+.type-badge{font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px}
+.type-vocab{background:#1e3a6e;color:#93c5fd}
+.type-grammar{background:#1a2e1a;color:#86efac}
+.type-conversation{background:#2d1b4e;color:#c4b5fd}
+.type-review{background:#2d1f0a;color:#fde68a}
+.type-listening{background:#1a2535;color:#7dd3fc}
+
+/* CONVERSATION */
+.topic-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+.topic-tab{padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text-muted);cursor:pointer;font-size:13px;font-weight:500;transition:all .15s}
+.topic-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.phrase-list{display:flex;flex-direction:column;gap:.75rem}
+.phrase-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;cursor:pointer;transition:border-color .2s}
+.phrase-card:hover{border-color:var(--blue)}
+.phrase-english{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:4px}
+.phrase-context{font-size:12px;color:var(--text-dim);margin-bottom:6px}
+.phrase-portuguese{font-size:14px;color:var(--green);display:none;padding-top:8px;border-top:1px solid var(--border);margin-top:6px}
+.phrase-portuguese.visible{display:block}
+.phrase-note{font-size:12px;color:var(--gold);margin-top:4px;font-style:italic}
+
+/* QUIZ */
+.quiz-card{background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:560px;margin:0 auto}
+.quiz-counter{font-size:13px;color:var(--text-muted);margin-bottom:1rem}
+.quiz-question{font-size:1.2rem;font-weight:700;margin-bottom:.5rem}
+.quiz-sub{font-size:13px;color:var(--text-muted);margin-bottom:1.5rem}
+.quiz-options{display:flex;flex-direction:column;gap:.6rem}
+.quiz-option{padding:.8rem 1rem;border-radius:8px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:14px;font-weight:500;transition:all .15s;text-align:left}
+.quiz-option:hover:not(:disabled){background:var(--blue-pale);border-color:var(--blue)}
+.quiz-option.correct{background:#14532d;border-color:var(--green);color:#bbf7d0}
+.quiz-option.wrong{background:#7f1d1d;border-color:var(--red);color:#fca5a5}
+.quiz-option:disabled{cursor:default}
+.quiz-feedback{margin-top:1rem;padding:.8rem 1rem;border-radius:8px;font-size:14px;display:none}
+.quiz-feedback.visible{display:block}
+.quiz-feedback.ok{background:#14532d;color:#bbf7d0}
+.quiz-feedback.bad{background:#7f1d1d;color:#fca5a5}
+.quiz-result{text-align:center;padding:2rem}
+.quiz-score-big{font-size:4rem;font-weight:900;color:var(--blue-light);line-height:1}
+.quiz-score-label{font-size:1.1rem;color:var(--text-muted);margin:.5rem 0 1.5rem}
+.quiz-history{margin-top:1.5rem}
+.history-title{font-size:13px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.75rem}
+.history-row{display:flex;justify-content:space-between;padding:.5rem .75rem;background:var(--bg3);border-radius:6px;font-size:13px;margin-bottom:4px}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:.75rem 1.1rem;font-size:14px;font-weight:500;z-index:999;opacity:0;transform:translateY(10px);transition:all .25s;pointer-events:none;max-width:280px}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.success{border-color:var(--green);color:var(--green)}
+.toast.info{border-color:var(--blue-light);color:var(--blue-light)}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .nav-logo .label{display:none}
+  .card-english{font-size:1.7rem}
+  .card-portuguese{font-size:1.3rem}
+  .rating-row{gap:.5rem}
+  .btn{padding:8px 14px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">🇺🇸 <span>English</span><span class="label"> Journey</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage('dashboard')">Dashboard</button>
+      <button class="nav-tab" onclick="showPage('flashcards')">Flashcards</button>
+      <button class="nav-tab" onclick="showPage('plan')">Plano</button>
+      <button class="nav-tab" onclick="showPage('conversation')">Conversação</button>
+      <button class="nav-tab" onclick="showPage('quiz')">Quiz</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page active">
+  <div class="section-header">
+    <div class="section-title">Bem-vinda de volta! 👋</div>
+    <div class="section-sub" id="dash-date"></div>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:1.5rem">
+    <div class="stat-card">
+      <div class="stat-label">🔥 Sequência</div>
+      <div class="stat-value gold" id="dash-streak">0</div>
+      <div class="stat-sub">dias seguidos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">📚 Cards estudados</div>
+      <div class="stat-value blue" id="dash-total-studied">0</div>
+      <div class="stat-sub">no total</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">✅ Dominados</div>
+      <div class="stat-value green" id="dash-mastered">0</div>
+      <div class="stat-sub">de <span id="dash-total-cards">0</span> cards</div>
+    </div>
+  </div>
+
+  <div class="stat-card" style="margin-bottom:1rem">
+    <div style="display:flex;justify-content:space-between;margin-bottom:.5rem">
+      <div class="stat-label">Progresso Geral</div>
+      <div id="dash-pct" style="font-size:13px;font-weight:700;color:var(--blue-light)">0%</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="dash-pct-bar" style="width:0%"></div></div>
+    <div class="stat-sub" id="dash-level-label" style="margin-top:4px">Nível atual: A1 — Iniciante</div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:1.5rem">
+    <div class="stat-card">
+      <div class="stat-label">📅 Plano de estudos</div>
+      <div class="stat-value blue" id="dash-plan-pct">0%</div>
+      <div class="stat-sub" id="dash-plan-days">0 de 84 aulas concluídas</div>
+      <div class="progress-bar" style="margin-top:.5rem"><div class="progress-fill" id="dash-plan-bar" style="width:0%"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">🎯 Quiz — Melhor pontuação</div>
+      <div class="stat-value gold" id="dash-best-quiz">—</div>
+      <div class="stat-sub" id="dash-quiz-count">0 quizzes realizados</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="showPage('flashcards')">▶ Estudar agora</button>
+    <button class="btn btn-outline" onclick="showPage('plan')">📅 Ver plano</button>
+    <button class="btn btn-outline" onclick="showPage('quiz')">🎯 Fazer quiz</button>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div id="page-flashcards" class="page">
+  <div class="section-header">
+    <div class="section-title">Flashcards</div>
+    <div class="section-sub">Clique no card para revelar a tradução</div>
+  </div>
+
+  <div class="card-controls">
+    <div class="filter-row" id="level-filters">
+      <button class="filter-btn active" data-filter-level="all" onclick="setLevelFilter(this,'all')">Todos</button>
+      <button class="filter-btn" data-filter-level="A1" onclick="setLevelFilter(this,'A1')">A1</button>
+      <button class="filter-btn" data-filter-level="A2" onclick="setLevelFilter(this,'A2')">A2</button>
+      <button class="filter-btn" data-filter-level="B1" onclick="setLevelFilter(this,'B1')">B1</button>
+      <button class="filter-btn" data-filter-level="B2" onclick="setLevelFilter(this,'B2')">B2</button>
+    </div>
+    <div class="filter-row" id="topic-filters">
+      <button class="filter-btn active" data-filter-topic="all" onclick="setTopicFilter(this,'all')">Todos tópicos</button>
+      <button class="filter-btn" data-filter-topic="greetings" onclick="setTopicFilter(this,'greetings')">Saudações</button>
+      <button class="filter-btn" data-filter-topic="everyday" onclick="setTopicFilter(this,'everyday')">Cotidiano</button>
+      <button class="filter-btn" data-filter-topic="food" onclick="setTopicFilter(this,'food')">Comida</button>
+      <button class="filter-btn" data-filter-topic="work" onclick="setTopicFilter(this,'work')">Trabalho</button>
+      <button class="filter-btn" data-filter-topic="idioms" onclick="setTopicFilter(this,'idioms')">Idioms</button>
+      <button class="filter-btn" data-filter-topic="travel" onclick="setTopicFilter(this,'travel')">Viagem</button>
+      <button class="filter-btn" data-filter-topic="health" onclick="setTopicFilter(this,'health')">Saúde</button>
+      <button class="filter-btn" data-filter-topic="emotions" onclick="setTopicFilter(this,'emotions')">Emoções</button>
+    </div>
+  </div>
+
+  <div class="progress-info" id="fc-progress-info">Card <span id="fc-current">1</span> de <span id="fc-total">0</span></div>
+
+  <div class="flashcard-wrap">
+    <div class="flashcard" id="the-flashcard" onclick="flipCard()">
+      <div class="card-face card-front">
+        <div class="card-level-badge" id="fc-level-badge">A1</div>
+        <div class="card-topic-badge" id="fc-topic-badge">greetings</div>
+        <div class="card-english" id="fc-english">—</div>
+        <div class="card-pronunciation" id="fc-pron">[ — ]</div>
+        <div class="card-hint">Toque para ver a tradução</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-level-badge" id="fc-level-badge2">A1</div>
+        <div class="card-portuguese" id="fc-portuguese">—</div>
+        <div class="card-example" id="fc-example">—</div>
+        <div class="card-notes" id="fc-notes"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rating-row" id="rating-row" style="display:none">
+    <button class="btn btn-red" onclick="rateCard('hard')">😓 Difícil</button>
+    <button class="btn btn-gold" onclick="rateCard('medium')">🤔 Médio</button>
+    <button class="btn btn-green" onclick="rateCard('easy')">😊 Fácil</button>
+  </div>
+  <div class="rating-row" id="flip-row">
+    <button class="btn btn-outline" onclick="prevCard()">← Anterior</button>
+    <button class="btn btn-primary" onclick="flipCard()">Virar card</button>
+    <button class="btn btn-outline" onclick="nextCard()">Próximo →</button>
+  </div>
+
+  <div id="deck-empty" class="deck-empty" style="display:none">
+    <div class="big">🎉</div>
+    <h3>Parabéns! Deck concluído.</h3>
+    <p>Você revisou todos os cards do filtro atual.</p>
+    <button class="btn btn-primary" style="margin-top:1rem" onclick="resetDeck()">Reiniciar deck</button>
+  </div>
+</div>
+
+<!-- PLANO DE ESTUDOS -->
+<div id="page-plan" class="page">
+  <div class="section-header">
+    <div class="section-title">Plano de Estudos</div>
+    <div class="section-sub">12 semanas — do A1 ao B2</div>
+  </div>
+  <div class="plan-overview">
+    <div class="stat-card" style="flex:1;min-width:140px">
+      <div class="stat-label">Semanas</div>
+      <div class="stat-value blue">12</div>
+      <div class="stat-sub">4 níveis</div>
+    </div>
+    <div class="stat-card" style="flex:1;min-width:140px">
+      <div class="stat-label">Aulas concluídas</div>
+      <div class="stat-value green" id="plan-done-count">0</div>
+      <div class="stat-sub">de 84 aulas</div>
+    </div>
+    <div class="stat-card" style="flex:1;min-width:140px">
+      <div class="stat-label">Minutos/dia</div>
+      <div class="stat-value gold">20</div>
+      <div class="stat-sub">recomendado</div>
+    </div>
+  </div>
+
+  <div id="plan-weeks"></div>
+</div>
+
+<!-- CONVERSAÇÃO -->
+<div id="page-conversation" class="page">
+  <div class="section-header">
+    <div class="section-title">Frases de Conversação</div>
+    <div class="section-sub">Clique na frase para ver a tradução em português</div>
+  </div>
+  <div class="topic-tabs" id="conv-tabs"></div>
+  <div class="phrase-list" id="conv-phrases"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="page-quiz" class="page">
+  <div class="section-header">
+    <div class="section-title">Quiz de Vocabulário</div>
+    <div class="section-sub">Teste seu conhecimento</div>
+  </div>
+  <div id="quiz-area"></div>
+</div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────
+
+const FLASHCARDS = [
+// ── A1 GREETINGS ──
+{id:1,english:"Hello",portuguese:"Olá",pronunciation:"heh-LO",example:"Hello! How are you? — Olá! Como você está?",level:"A1",topic:"greetings",notes:"Saudação universal, formal e informal"},
+{id:2,english:"Hi",portuguese:"Oi",pronunciation:"HY",example:"Hi, nice to meet you! — Oi, prazer em conhecê-lo!",level:"A1",topic:"greetings",notes:"Mais informal que Hello"},
+{id:3,english:"Good morning",portuguese:"Bom dia",pronunciation:"good MOR-ning",example:"Good morning! Sleep well? — Bom dia! Dormiu bem?",level:"A1",topic:"greetings"},
+{id:4,english:"Good afternoon",portuguese:"Boa tarde",pronunciation:"good af-ter-NOON",example:"Good afternoon, everyone. — Boa tarde, pessoal.",level:"A1",topic:"greetings"},
+{id:5,english:"Good evening",portuguese:"Boa noite (chegando)",pronunciation:"good EEV-ning",example:"Good evening! Welcome. — Boa noite! Bem-vindo.",level:"A1",topic:"greetings",notes:"Usado ao chegar, não ao sair"},
+{id:6,english:"Good night",portuguese:"Boa noite (despedida)",pronunciation:"good NYTE",example:"Good night! See you tomorrow. — Boa noite! Até amanhã.",level:"A1",topic:"greetings",notes:"Usado ao se despedir à noite"},
+{id:7,english:"How are you?",portuguese:"Como você está?",pronunciation:"how AR yoo",example:"Hi! How are you? — I'm fine, thanks! — Oi! Como está? — Bem, obrigada!",level:"A1",topic:"greetings"},
+{id:8,english:"Nice to meet you",portuguese:"Prazer em conhecê-lo/la",pronunciation:"nyce to MEET yoo",example:"This is Sarah. Nice to meet you! — Esta é Sarah. Prazer!",level:"A1",topic:"greetings"},
+{id:9,english:"What's your name?",portuguese:"Qual é o seu nome?",pronunciation:"wuts yor NAYM",example:"What's your name? — My name is Ana. — Qual seu nome? — Meu nome é Ana.",level:"A1",topic:"greetings"},
+{id:10,english:"See you later",portuguese:"Até logo",pronunciation:"see yoo LAY-ter",example:"I gotta go. See you later! — Tenho que ir. Até logo!",level:"A1",topic:"greetings",notes:"Muito comum no inglês americano"},
+// ── A1 EVERYDAY ──
+{id:11,english:"Thank you",portuguese:"Obrigado/a",pronunciation:"THANGK yoo",example:"Thank you so much! — Muito obrigada!",level:"A1",topic:"everyday"},
+{id:12,english:"You're welcome",portuguese:"De nada",pronunciation:"yor WEL-kum",example:"Thanks! — You're welcome! — Obrigada! — De nada!",level:"A1",topic:"everyday"},
+{id:13,english:"Please",portuguese:"Por favor",pronunciation:"PLEEZ",example:"Can I have water, please? — Pode me dar água, por favor?",level:"A1",topic:"everyday"},
+{id:14,english:"Excuse me",portuguese:"Com licença / Desculpe",pronunciation:"ex-KYOOZ mee",example:"Excuse me, where's the bathroom? — Com licença, onde é o banheiro?",level:"A1",topic:"everyday"},
+{id:15,english:"I'm sorry",portuguese:"Sinto muito / Me desculpe",pronunciation:"iym SOR-ee",example:"I'm sorry I'm late! — Me desculpe pelo atraso!",level:"A1",topic:"everyday"},
+{id:16,english:"Yes / No",portuguese:"Sim / Não",pronunciation:"yes / no",example:"Do you like pizza? Yes! — Você gosta de pizza? Sim!",level:"A1",topic:"everyday"},
+{id:17,english:"I don't understand",portuguese:"Não entendo",pronunciation:"eye dont un-der-STAND",example:"I'm sorry, I don't understand. Can you repeat? — Desculpe, não entendo. Pode repetir?",level:"A1",topic:"everyday"},
+{id:18,english:"Can you speak slowly?",portuguese:"Pode falar mais devagar?",pronunciation:"kan yoo speek SLOW-lee",example:"Can you speak slowly, please? — Pode falar mais devagar?",level:"A1",topic:"everyday"},
+{id:19,english:"How much is it?",portuguese:"Quanto custa?",pronunciation:"how mush IZ it",example:"How much is it? — It's ten dollars. — Quanto custa? — São dez dólares.",level:"A1",topic:"everyday"},
+{id:20,english:"Where is...?",portuguese:"Onde fica...?",pronunciation:"wair IZ",example:"Where is the subway? — Onde fica o metrô?",level:"A1",topic:"everyday"},
+// ── A1 EMOTIONS ──
+{id:21,english:"Happy",portuguese:"Feliz",pronunciation:"HAP-ee",example:"I'm so happy today! — Estou tão feliz hoje!",level:"A1",topic:"emotions"},
+{id:22,english:"Sad",portuguese:"Triste",pronunciation:"SAD",example:"She looks sad. — Ela parece triste.",level:"A1",topic:"emotions"},
+{id:23,english:"Tired",portuguese:"Cansado/a",pronunciation:"TYE-erd",example:"I'm so tired after work. — Estou muito cansada depois do trabalho.",level:"A1",topic:"emotions"},
+{id:24,english:"Hungry",portuguese:"Com fome",pronunciation:"HUNG-gree",example:"I'm hungry. Let's eat! — Estou com fome. Vamos comer!",level:"A1",topic:"emotions"},
+{id:25,english:"Excited",portuguese:"Animado/a, empolgado/a",pronunciation:"ex-SY-ted",example:"I'm so excited about the trip! — Estou tão animada com a viagem!",level:"A1",topic:"emotions"},
+// ── A2 FOOD ──
+{id:26,english:"Breakfast",portuguese:"Café da manhã",pronunciation:"BREK-fust",example:"I had eggs for breakfast. — Comi ovos no café da manhã.",level:"A2",topic:"food"},
+{id:27,english:"Lunch",portuguese:"Almoço",pronunciation:"LUNCH",example:"Let's grab lunch together! — Vamos almoçar juntos!",level:"A2",topic:"food"},
+{id:28,english:"Dinner",portuguese:"Jantar",pronunciation:"DIN-er",example:"Dinner is ready! — O jantar está pronto!",level:"A2",topic:"food"},
+{id:29,english:"Delicious",portuguese:"Delicioso",pronunciation:"deh-LISH-us",example:"This pizza is delicious! — Esta pizza é deliciosa!",level:"A2",topic:"food"},
+{id:30,english:"I'm full",portuguese:"Estou satisfeito/a",pronunciation:"iym FULL",example:"No more for me, I'm full! — Não, obrigada, estou cheia!",level:"A2",topic:"food",notes:"Não diga 'I'm satisfied' — soa estranho em inglês americano"},
+{id:31,english:"Check, please",portuguese:"A conta, por favor",pronunciation:"chek PLEEZ",example:"Waiter! Check, please. — Garçom! A conta, por favor.",level:"A2",topic:"food"},
+{id:32,english:"I'd like to order",portuguese:"Eu gostaria de pedir",pronunciation:"iyd lyk to OR-der",example:"I'd like to order the salmon. — Eu gostaria de pedir o salmão.",level:"A2",topic:"food"},
+{id:33,english:"Takeout / To go",portuguese:"Para viagem",pronunciation:"TAYK-owt / to GO",example:"Is this for here or to go? — É para comer aqui ou para viagem?",level:"A2",topic:"food",notes:"Expressão tipicamente americana"},
+{id:34,english:"Refill",portuguese:"Reabastecer / Encher de novo",pronunciation:"REE-fill",example:"Can I get a refill on my coffee? — Pode completar o meu café?",level:"A2",topic:"food",notes:"Muito comum em restaurantes americanos — geralmente grátis!"},
+{id:35,english:"Tip",portuguese:"Gorjeta",pronunciation:"TIP",example:"Don't forget to leave a tip! — Não esqueça de deixar gorjeta!",level:"A2",topic:"food",notes:"Nos EUA, 15–20% é o padrão"},
+// ── A2 EVERYDAY ──
+{id:36,english:"Apartment",portuguese:"Apartamento",pronunciation:"uh-PART-ment",example:"I live in a small apartment. — Moro em um apartamento pequeno.",level:"A2",topic:"everyday"},
+{id:37,english:"Neighborhood",portuguese:"Bairro, vizinhança",pronunciation:"NAY-ber-hood",example:"It's a safe neighborhood. — É um bairro seguro.",level:"A2",topic:"everyday"},
+{id:38,english:"Commute",portuguese:"Deslocamento diário (casa-trabalho)",pronunciation:"kuh-MYOOT",example:"My commute takes 40 minutes. — Meu deslocamento leva 40 minutos.",level:"A2",topic:"everyday"},
+{id:39,english:"Schedule",portuguese:"Horário, agenda",pronunciation:"SKEJ-ul",example:"What's on your schedule today? — O que você tem na agenda hoje?",level:"A2",topic:"everyday",notes:"Americanos pronunciam 'SKEJ-ul'; britânicos 'SHED-yul'"},
+{id:40,english:"Grocery store",portuguese:"Supermercado",pronunciation:"GRO-ser-ee stor",example:"I'm going to the grocery store. — Vou ao supermercado.",level:"A2",topic:"everyday",notes:"Americanos dizem 'grocery store', não 'supermarket' no dia a dia"},
+{id:41,english:"Gas station",portuguese:"Posto de gasolina",pronunciation:"GAS stay-shun",example:"Stop at the gas station, please. — Para no posto, por favor.",level:"A2",topic:"travel",notes:"Britânicos dizem 'petrol station'"},
+{id:42,english:"Highway",portuguese:"Rodovia, autoestrada",pronunciation:"HY-way",example:"Take the highway to get there faster. — Pegue a rodovia para chegar mais rápido.",level:"A2",topic:"travel"},
+{id:43,english:"Round trip",portuguese:"Ida e volta",pronunciation:"rownd TRIP",example:"I'd like a round trip ticket, please. — Quero uma passagem de ida e volta.",level:"A2",topic:"travel"},
+{id:44,english:"Carry-on",portuguese:"Bagagem de mão",pronunciation:"KAIR-ee on",example:"This bag is my carry-on. — Esta bolsa é minha bagagem de mão.",level:"A2",topic:"travel"},
+{id:45,english:"Check in",portuguese:"Fazer check-in",pronunciation:"CHEK in",example:"We need to check in by 2 PM. — Precisamos fazer check-in até 14h.",level:"A2",topic:"travel"},
+// ── A2 EMOTIONS ──
+{id:46,english:"Nervous",portuguese:"Nervoso/a",pronunciation:"NER-vus",example:"I'm nervous about the interview. — Estou nervosa com a entrevista.",level:"A2",topic:"emotions"},
+{id:47,english:"Proud",portuguese:"Orgulhoso/a",pronunciation:"PROWD",example:"I'm proud of you! — Tenho orgulho de você!",level:"A2",topic:"emotions"},
+{id:48,english:"Embarrassed",portuguese:"Envergonhado/a",pronunciation:"em-BAIR-ust",example:"I was so embarrassed! — Fiquei tão envergonhada!",level:"A2",topic:"emotions"},
+{id:49,english:"Overwhelmed",portuguese:"Sobrecarregado/a",pronunciation:"oh-ver-WELMD",example:"I feel overwhelmed with work. — Me sinto sobrecarregada com o trabalho.",level:"A2",topic:"emotions"},
+{id:50,english:"Relieved",portuguese:"Aliviado/a",pronunciation:"reh-LEEVD",example:"I'm so relieved it's over! — Estou tão aliviada que acabou!",level:"A2",topic:"emotions"},
+// ── B1 WORK ──
+{id:51,english:"Deadline",portuguese:"Prazo, data limite",pronunciation:"DED-lyne",example:"The deadline is Friday. — O prazo é sexta-feira.",level:"B1",topic:"work"},
+{id:52,english:"Meeting",portuguese:"Reunião",pronunciation:"MEE-ting",example:"I have a meeting at 3. — Tenho uma reunião às 15h.",level:"B1",topic:"work"},
+{id:53,english:"Remote work",portuguese:"Trabalho remoto",pronunciation:"REE-moht wurk",example:"I've been doing remote work for 2 years. — Trabalho remotamente há 2 anos.",level:"B1",topic:"work"},
+{id:54,english:"Performance review",portuguese:"Avaliação de desempenho",pronunciation:"per-FOR-mans reh-VYOO",example:"My performance review is next week. — Minha avaliação é semana que vem.",level:"B1",topic:"work"},
+{id:55,english:"Networking",portuguese:"Fazer contatos profissionais",pronunciation:"NET-wur-king",example:"Networking is key in this industry. — Networking é essencial nessa área.",level:"B1",topic:"work"},
+{id:56,english:"Raise",portuguese:"Aumento de salário",pronunciation:"RAYZ",example:"I'm going to ask for a raise. — Vou pedir um aumento.",level:"B1",topic:"work"},
+{id:57,english:"Benefits",portuguese:"Benefícios (plano de saúde, etc.)",pronunciation:"BEN-uh-fits",example:"The company offers great benefits. — A empresa oferece ótimos benefícios.",level:"B1",topic:"work"},
+{id:58,english:"I'll follow up",portuguese:"Vou fazer o acompanhamento / retomar",pronunciation:"iyl FOL-oh up",example:"I'll follow up with you on Monday. — Retomo o contato na segunda.",level:"B1",topic:"work"},
+{id:59,english:"Let me get back to you",portuguese:"Deixa eu te responder depois",pronunciation:"let mee get BAK to yoo",example:"I don't know right now. Let me get back to you. — Não sei agora. Te respondo depois.",level:"B1",topic:"work"},
+{id:60,english:"Touch base",portuguese:"Entrar em contato, conversar brevemente",pronunciation:"tuch BAYS",example:"Let's touch base tomorrow morning. — Vamos conversar brevemente amanhã cedo.",level:"B1",topic:"work",notes:"Expressão muito comum no trabalho americano"},
+// ── B1 IDIOMS ──
+{id:61,english:"Break a leg",portuguese:"Boa sorte!",pronunciation:"brayk uh LEG",example:"You're on in 5 minutes. Break a leg! — Você entra em 5 minutos. Boa sorte!",level:"B1",topic:"idioms",notes:"Nunca diga 'good luck' antes de uma apresentação no teatro americano"},
+{id:62,english:"Hit the sack",portuguese:"Ir dormir",pronunciation:"hit thuh SAK",example:"I'm exhausted. I'm gonna hit the sack. — Estou exausta. Vou dormir.",level:"B1",topic:"idioms"},
+{id:63,english:"Under the weather",portuguese:"Indisposto/a, não muito bem",pronunciation:"un-der thuh WEH-ther",example:"I'm feeling a bit under the weather. — Não estou me sentindo muito bem.",level:"B1",topic:"idioms"},
+{id:64,english:"On the fence",portuguese:"Indeciso/a",pronunciation:"on thuh FENS",example:"I'm still on the fence about moving. — Ainda estou indecisa sobre me mudar.",level:"B1",topic:"idioms"},
+{id:65,english:"Bite off more than you can chew",portuguese:"Pegar mais do que pode carregar",pronunciation:"byt off mor than yoo kan CHOO",example:"Don't bite off more than you can chew! — Não pegue mais do que pode aguentar!",level:"B1",topic:"idioms"},
+{id:66,english:"The ball is in your court",portuguese:"A decisão é sua",pronunciation:"thuh bol iz in yor KORT",example:"I gave my offer. The ball is in your court. — Fiz minha oferta. A decisão é sua.",level:"B1",topic:"idioms"},
+{id:67,english:"Let's call it a day",portuguese:"Vamos encerrar por hoje",pronunciation:"lets kol it uh DAY",example:"We've been at this for 8 hours. Let's call it a day. — Já faz 8 horas. Vamos encerrar.",level:"B1",topic:"idioms"},
+{id:68,english:"Hang in there",portuguese:"Segura firme, não desanima",pronunciation:"hang in THAIR",example:"It's tough, but hang in there! — É difícil, mas não desanima!",level:"B1",topic:"idioms"},
+{id:69,english:"Cost an arm and a leg",portuguese:"Custar os olhos da cara",pronunciation:"kost un arm and uh LEG",example:"That hotel costs an arm and a leg! — Aquele hotel custa os olhos da cara!",level:"B1",topic:"idioms"},
+{id:70,english:"Get the hang of it",portuguese:"Pegar o jeito de algo",pronunciation:"get thuh HANG uv it",example:"Driving on the right takes time, but you'll get the hang of it. — Você vai pegar o jeito.",level:"B1",topic:"idioms"},
+{id:71,english:"Hit the nail on the head",portuguese:"Acertar na mosca",pronunciation:"hit thuh NAYL on thuh HED",example:"You hit the nail on the head! — Você acertou na mosca!",level:"B1",topic:"idioms"},
+{id:72,english:"Beat around the bush",portuguese:"Enrolar, não ir direto ao ponto",pronunciation:"beet uh-ROWND thuh BUSH",example:"Stop beating around the bush and tell me! — Para de enrolar e me diz!",level:"B1",topic:"idioms"},
+// ── B1 HEALTH ──
+{id:73,english:"Appointment",portuguese:"Consulta médica, compromisso",pronunciation:"uh-POYNT-ment",example:"I have a doctor's appointment tomorrow. — Tenho consulta médica amanhã.",level:"B1",topic:"health"},
+{id:74,english:"Prescription",portuguese:"Receita médica",pronunciation:"preh-SKRIP-shun",example:"The doctor gave me a prescription. — O médico me deu uma receita.",level:"B1",topic:"health"},
+{id:75,english:"Insurance",portuguese:"Seguro (saúde)",pronunciation:"in-SHOOR-uns",example:"Do you have health insurance? — Você tem plano de saúde?",level:"B1",topic:"health"},
+{id:76,english:"Workout",portuguese:"Treino, exercício",pronunciation:"WURK-owt",example:"I do a 30-minute workout every morning. — Treino 30 minutos toda manhã.",level:"B1",topic:"health"},
+{id:77,english:"Allergic to",portuguese:"Alérgico/a a",pronunciation:"uh-LER-jik to",example:"I'm allergic to peanuts. — Sou alérgica a amendoim.",level:"B1",topic:"health"},
+// ── B2 WORK ──
+{id:78,english:"Leverage",portuguese:"Alavancar, aproveitar",pronunciation:"LEV-er-ij",example:"We can leverage this data to grow. — Podemos alavancar esses dados para crescer.",level:"B2",topic:"work"},
+{id:79,english:"Stakeholder",portuguese:"Parte interessada, investidor",pronunciation:"STAYK-hol-der",example:"All stakeholders approved the plan. — Todas as partes interessadas aprovaram.",level:"B2",topic:"work"},
+{id:80,english:"Bandwidth",portuguese:"Capacidade (de trabalho), disponibilidade",pronunciation:"BAND-width",example:"I don't have the bandwidth for this now. — Não tenho disponibilidade para isso agora.",level:"B2",topic:"work",notes:"Muito usado em contextos corporativos americanos"},
+{id:81,english:"Take ownership",portuguese:"Assumir responsabilidade",pronunciation:"tayk OWN-er-ship",example:"You need to take ownership of this project. — Você precisa assumir a responsabilidade desse projeto.",level:"B2",topic:"work"},
+{id:82,english:"Synergy",portuguese:"Sinergia",pronunciation:"SIN-er-jee",example:"There's great synergy between the teams. — Há grande sinergia entre as equipes.",level:"B2",topic:"work"},
+// ── B2 IDIOMS ──
+{id:83,english:"Throw someone under the bus",portuguese:"Colocar a culpa em alguém",pronunciation:"throw SUM-wun UN-der thuh BUS",example:"He threw me under the bus in the meeting. — Ele jogou a culpa em mim na reunião.",level:"B2",topic:"idioms"},
+{id:84,english:"The elephant in the room",portuguese:"O assunto que ninguém quer tocar",pronunciation:"thuh EL-uh-funt in thuh ROOM",example:"Nobody mentioned the elephant in the room. — Ninguém tocou no assunto óbvio.",level:"B2",topic:"idioms"},
+{id:85,english:"Play devil's advocate",portuguese:"Defender o lado oposto para estimular debate",pronunciation:"play DEV-ulz AD-vuh-kut",example:"Let me play devil's advocate here. — Deixa eu questionar do lado oposto.",level:"B2",topic:"idioms"},
+{id:86,english:"Back to the drawing board",portuguese:"Começar do zero, recomeçar",pronunciation:"bak to thuh DRAW-ing bord",example:"The plan failed. Back to the drawing board! — O plano falhou. De volta ao começo!",level:"B2",topic:"idioms"},
+{id:87,english:"On the same page",portuguese:"Alinhados, com o mesmo entendimento",pronunciation:"on thuh saym PAYJ",example:"Are we all on the same page? — Estamos todos alinhados?",level:"B2",topic:"idioms"},
+{id:88,english:"Cut corners",portuguese:"Economizar esforço, fazer de qualquer jeito",pronunciation:"kut KOR-nerz",example:"Don't cut corners with quality. — Não economize na qualidade.",level:"B2",topic:"idioms"},
+{id:89,english:"The bottom line",portuguese:"O ponto principal, o resultado final",pronunciation:"thuh BOT-um lyne",example:"The bottom line is we need more sales. — O ponto é que precisamos de mais vendas.",level:"B2",topic:"idioms"},
+{id:90,english:"Pull someone's leg",portuguese:"Estar brincando com alguém",pronunciation:"pull SUM-wunz LEG",example:"Are you serious or just pulling my leg? — Você está falando sério ou me zoando?",level:"B2",topic:"idioms"},
+// ── B1/B2 TRAVEL ──
+{id:91,english:"Itinerary",portuguese:"Roteiro, itinerário",pronunciation:"eye-TIN-er-air-ee",example:"I planned our whole itinerary! — Planejei todo o nosso roteiro!",level:"B1",topic:"travel"},
+{id:92,english:"Layover",portuguese:"Escala (no aeroporto)",pronunciation:"LAY-oh-ver",example:"I have a 3-hour layover in Miami. — Tenho uma escala de 3 horas em Miami.",level:"B1",topic:"travel"},
+{id:93,english:"Jet lag",portuguese:"Cansaço de fuso horário",pronunciation:"JET lag",example:"I have terrible jet lag. — Estou com um jet lag terrível.",level:"B1",topic:"travel"},
+{id:94,english:"Currency exchange",portuguese:"Câmbio de moeda",pronunciation:"KUR-en-see ex-CHAYNJ",example:"Where's the currency exchange? — Onde fica o câmbio?",level:"B1",topic:"travel"},
+{id:95,english:"Sightseeing",portuguese:"Turistar, visitar pontos turísticos",pronunciation:"SYTE-see-ing",example:"Let's go sightseeing tomorrow! — Vamos turistar amanhã!",level:"B1",topic:"travel"},
+// ── SLANG / CASUAL ──
+{id:96,english:"Awesome",portuguese:"Incrível, demais",pronunciation:"AW-sum",example:"That concert was awesome! — Aquele show foi incrível!",level:"A2",topic:"everyday",notes:"Muito comum no inglês americano informal"},
+{id:97,english:"Hang out",portuguese:"Sair, ficar junto",pronunciation:"HANG owt",example:"Want to hang out this weekend? — Quer sair no fim de semana?",level:"A2",topic:"everyday"},
+{id:98,english:"Grab",portuguese:"Pegar, tomar rapidinho",pronunciation:"GRAB",example:"Let's grab coffee before the meeting. — Vamos tomar um café antes da reunião.",level:"A2",topic:"everyday",notes:"'Grab' é muito coloquial e natural em inglês americano"},
+{id:99,english:"Figure out",portuguese:"Descobrir, entender, resolver",pronunciation:"FIG-yer owt",example:"I can't figure out this problem. — Não consigo resolver esse problema.",level:"B1",topic:"everyday"},
+{id:100,english:"Right away",portuguese:"Imediatamente, já",pronunciation:"ryte uh-WAY",example:"I'll be with you right away. — Já estou com você.",level:"A2",topic:"everyday"},
+{id:101,english:"Sort out",portuguese:"Resolver, organizar",pronunciation:"SORT owt",example:"We need to sort this out. — Precisamos resolver isso.",level:"B1",topic:"everyday"},
+{id:102,english:"No worries",portuguese:"Sem problema, sem stress",pronunciation:"no WUR-eez",example:"Sorry I'm late! — No worries! — Desculpa o atraso! — Sem problema!",level:"A2",topic:"everyday",notes:"Alternativa americana para 'you're welcome'"},
+{id:103,english:"Totally",portuguese:"Totalmente, com certeza",pronunciation:"TOH-tuh-lee",example:"I totally agree with you! — Concordo totalmente!",level:"A2",topic:"everyday",notes:"Muito usado por americanos para expressar concordância"},
+{id:104,english:"Shoot",portuguese:"Droga! (interjeição suave)",pronunciation:"SHOOT",example:"Oh shoot, I forgot my keys! — Droga, esqueci as chaves!",level:"A2",topic:"everyday",notes:"Eufemismo para uma palavra mais forte"},
+{id:105,english:"Bummer",portuguese:"Que chato, que pena",pronunciation:"BUM-er",example:"You can't come? That's such a bummer! — Você não pode vir? Que pena!",level:"B1",topic:"emotions"},
+];
+
+const STUDY_PLAN = [
+  {week:1,title:"Semana 1",theme:"Saudações e Apresentações",level_tag:"A1",days:[
+    {day:1,title:"Como se apresentar em inglês",type:"vocabulary",duration:20},
+    {day:2,title:"Cumprimentos formais e informais",type:"conversation",duration:20},
+    {day:3,title:"Números de 1 a 20",type:"vocabulary",duration:15},
+    {day:4,title:"Pronomes pessoais (I, you, he, she...)",type:"grammar",duration:20},
+    {day:5,title:"Verb 'to be' — presente",type:"grammar",duration:20},
+    {day:6,title:"Revisão da semana + flashcards",type:"review",duration:25},
+    {day:7,title:"Descanso 😌",type:"review",duration:0}
+  ]},
+  {week:2,title:"Semana 2",theme:"Cotidiano e Família",level_tag:"A1",days:[
+    {day:1,title:"Membros da família",type:"vocabulary",duration:20},
+    {day:2,title:"Dias da semana e meses",type:"vocabulary",duration:20},
+    {day:3,title:"Cores e adjetivos básicos",type:"vocabulary",duration:20},
+    {day:4,title:"Verb 'to have' — presente",type:"grammar",duration:20},
+    {day:5,title:"Frases para o dia a dia",type:"conversation",duration:20},
+    {day:6,title:"Revisão + quiz de vocabulário",type:"review",duration:25},
+    {day:7,title:"Descanso 😌",type:"review",duration:0}
+  ]},
+  {week:3,title:"Semana 3",theme:"Comidas e Restaurantes",level_tag:"A2",days:[
+    {day:1,title:"Vocabulário de alimentos",type:"vocabulary",duration:20},
+    {day:2,title:"Pedir comida em restaurante",type:"conversation",duration:20},
+    {day:3,title:"Presente simples — afirmativa",type:"grammar",duration:20},
+    {day:4,title:"Quantidades: some, any, much, many",type:"grammar",duration:20},
+    {day:5,title:"Frases para supermercado",type:"conversation",duration:20},
+    {day:6,title:"Revisão + role-play no restaurante",type:"review",duration:25},
+    {day:7,title:"Descanso 😌",type:"review",duration:0}
+  ]},
+  {week:4,title:"Semana 4",theme:"Transporte e Direções",level_tag:"A2",days:[
+    {day:1,title:"Meios de transporte",type:"vocabulary",duration:20},
+    {day:2,title:"Pedir e dar direções",type:"conversation",duration:20},
+    {day:3,title:"Preposições de lugar",type:"grammar",duration:20},
+    {day:4,title:"There is / There are",type:"grammar",duration:20},
+    {day:5,title:"Navigating an American city",type:"listening",duration:20},
+    {day:6,title:"Revisão + mapa mental",type:"review",duration:25},
+    {day:7,title:"Descanso 😌",type:"review",duration:0}
+  ]},
+  {week:5,title:"Semana 5",theme:"Compras e Dinheiro",level_tag:"A2",days:[
+    {day:1,title:"Vocabulário de compras",type:"vocabulary",duration:20},
+    {day:2,title:"Diálogos em lojas",type:"conversation",duration:20},
+    {day:3,title:"Passado simples — verbos regulares",type:"grammar",duration:20},
+    {day:4,title:"Passado simples — verbos irregulares",type:"grammar",duration:20},
+    {day:5,title:"Shopping in the USA",type:"listening",duration:20},
+    {day:6,title:"Revisão + quiz",type:"review",duration:25},
+    {day:7,title:"Descanso 😌",type:"review",duration:0}
+  ]},
+  {week:6,title:"Semana 6",theme:"Saúde e Corpo",level_tag:"A2",days:[
+    {day:1,title:"Partes do corpo",type:"vocabulary",duration:20},
+    {day:2,title:"Sintomas e doenças comuns",type:"vocabulary",duration:20},
+    {day:3,title:"Consulta médica em inglês",type:"conversation",duration:20},
+    {day:4,title:"Modal verbs: should, must, have to",type:"grammar",duration:20},
+    {day:5,title:"At the pharmacy",type:"listening",duration:20},
+    {day:6,title:"Revisão + flashcards de saúde",type:"review",duration:25},
+    {day:7,title:"Descanso 😌",type:"review",duration:0}
+  ]},
+  {week:7,title:"Semana 7",theme:"Trabalho e Carreira",level_tag:"B1",days:[
+    {day:1,title:"Vocabulário profissional",type:"vocabulary",duration:20},
+    {day:2,title:"Entrevistas de emprego em inglês",type:"conversation",duration:20},
+    {day:3,title:"Present perfect: I have done",type:"grammar",duration:20},
+    {day:4,title:"Phrasal verbs no trabalho",type:"vocabulary",duration:20},
+    {day:5,title:"E-mails profissionais em inglês",type:"conversation",duration:20},
+    {day:6,title:"Revisão + simulação de entrevista",type:"review",duration:30},
+    {day:7,title:"Descanso 😌",type:"review",duration:0}
+  ]},
+  {week:8,title:"Semana 8",theme:"Emoções e Relacionamentos",level_tag:"B1",days:[
+    {day:1,title:"Vocabulário de emoções",type:"vocabulary",duration:20},
+    {day:2,title:"Expressar opiniões em inglês",type:"conversation",duration:20},
+    {day:3,title:"Condicionais: If + would",type:"grammar",duration:20},
+    {day:4,title:"Small talk americano",type:"conversation",duration:20},
+    {day:5,title:"Textos sobre cultura americana",type:"listening",duration:20},
+    {day:6,title:"Revisão + redação curta",type:"review",duration:30},
+    {day:7,title:"Descanso 😌",type:"review",duration:0}
+  ]},
+  {week:9,title:"Semana 9",theme:"Idioms e Expressões Americanas",level_tag:"B1",days:[
+    {day:1,title:"Idioms do cotidiano (parte 1)",type:"vocabulary",duration:20},
+    {day:2,title:"Idioms do cotidiano (parte 2)",type:"vocabulary",duration:20},
+    {day:3,title:"Passive voice: is / was / will be done",type:"grammar",duration:20},
+    {day:4,title:"American slang e gírias",type:"vocabulary",duration:20},
+    {day:5,title:"Filmes/séries: entender idioms",type:"listening",duration:25},
+    {day:6,title:"Revisão + jogo de idioms",type:"review",duration:30},
+    {day:7,title:"Descanso 😌",type:"review",duration:0}
+  ]},
+  {week:10,title:"Semana 10",theme:"Viagens e Turismo",level_tag:"B1",days:[
+    {day:1,title:"Vocabulário de aeroporto",type:"vocabulary",duration:20},
+    {day:2,title:"Check-in e hotel em inglês",type:"conversation",duration:20},
+    {day:3,title:"Reported speech (discurso indireto)",type:"grammar",duration:20},
+    {day:4,title:"Pedir recomendações turísticas",type:"conversation",duration:20},
+    {day:5,title:"Planning a trip to the USA",type:"listening",duration:20},
+    {day:6,title:"Revisão + planejamento de viagem real",type:"review",duration:30},
+    {day:7,title:"Descanso 😌",type:"review",duration:0}
+  ]},
+  {week:11,title:"Semana 11",theme:"Cultura e Sociedade Americana",level_tag:"B2",days:[
+    {day:1,title:"Cultura americana: datas e feriados",type:"vocabulary",duration:20},
+    {day:2,title:"Conversa sobre política e notícias",type:"conversation",duration:25},
+    {day:3,title:"Advanced conditionals (mixed)",type:"grammar",duration:25},
+    {day:4,title:"Phrasal verbs avançados",type:"vocabulary",duration:20},
+    {day:5,title:"Podcast americano (nível B2)",type:"listening",duration:25},
+    {day:6,title:"Revisão + debate de opinião",type:"review",duration:30},
+    {day:7,title:"Descanso 😌",type:"review",duration:0}
+  ]},
+  {week:12,title:"Semana 12",theme:"Consolidação e Fluência",level_tag:"B2",days:[
+    {day:1,title:"Revisão de todo o vocabulário A1–B2",type:"review",duration:30},
+    {day:2,title:"Simulação de conversa fluente",type:"conversation",duration:30},
+    {day:3,title:"Erros comuns de brasileiros em inglês",type:"grammar",duration:25},
+    {day:4,title:"Pronúncia americana: sons difíceis",type:"listening",duration:25},
+    {day:5,title:"Teste final de proficiência",type:"review",duration:40},
+    {day:6,title:"Celebração e próximos passos 🎉",type:"review",duration:20},
+    {day:7,title:"Descanso 😌",type:"review",duration:0}
+  ]}
+];
+
+const CONVERSATIONS = [
+  {topic:"Apresentações",icon:"👋",key:"intro",phrases:[
+    {english:"Hi! I'm [name]. What's your name?",context:"Apresentação informal",portuguese:"Oi! Eu sou [nome]. Qual é o seu nome?",note:"Muito comum em contextos sociais americanos"},
+    {english:"Nice to meet you! Where are you from?",context:"Após se apresentar",portuguese:"Prazer em conhecê-lo! De onde você é?"},
+    {english:"I'm originally from Brazil, but I live in [city] now.",context:"Resposta sobre origem",portuguese:"Sou originalmente do Brasil, mas moro em [cidade] agora."},
+    {english:"What do you do for a living?",context:"Pergunta sobre profissão (informal)",portuguese:"O que você faz da vida? (Qual é sua profissão?)",note:"Muito comum no inglês americano informal"},
+    {english:"I work in [area]. I'm a [job title].",context:"Resposta sobre profissão",portuguese:"Trabalho na área de [área]. Sou [cargo]."},
+    {english:"It was great meeting you!",context:"Despedida após apresentação",portuguese:"Foi um prazer te conhecer!"},
+  ]},
+  {topic:"Small Talk",icon:"💬",key:"smalltalk",phrases:[
+    {english:"How's it going?",context:"Saudação informal, equivale a 'tudo bem?'",portuguese:"Como vai? / Tudo bem?",note:"Mais casual que 'How are you?'"},
+    {english:"Not bad! Can't complain.",context:"Resposta para 'How's it going?'",portuguese:"Nada mal! Não tenho do que reclamar."},
+    {english:"What have you been up to?",context:"Pergunta sobre o que a pessoa tem feito",portuguese:"O que você tem feito? / Em que tem andado?"},
+    {english:"Can you believe this weather?",context:"Iniciar conversa sobre clima",portuguese:"Você acredita nesse tempo?",note:"Americanos adoram falar de clima como pequena conversa"},
+    {english:"Any plans for the weekend?",context:"Fazer planos ou iniciar conversa",portuguese:"Algum plano para o fim de semana?"},
+    {english:"I heard a great podcast the other day.",context:"Iniciar conversa sobre um tema",portuguese:"Ouvi um podcast incrível outro dia."},
+    {english:"We should catch up soon!",context:"Despedida casual com amigos",portuguese:"A gente devia se ver em breve!"},
+  ]},
+  {topic:"Trabalho",icon:"💼",key:"work",phrases:[
+    {english:"Could we schedule a meeting for tomorrow?",context:"Agendar reunião",portuguese:"Poderíamos agendar uma reunião para amanhã?"},
+    {english:"I'll send you the details by end of day.",context:"Comprometendo-se a enviar informação",portuguese:"Vou te enviar os detalhes até o fim do dia."},
+    {english:"Could you clarify what you mean by that?",context:"Pedindo esclarecimento",portuguese:"Você poderia esclarecer o que quis dizer?"},
+    {english:"I'll need a few days to look into that.",context:"Pedindo tempo para pesquisar",portuguese:"Vou precisar de alguns dias para verificar isso."},
+    {english:"That's a great point!",context:"Concordar em reunião",portuguese:"Ótima observação!"},
+    {english:"Let's circle back on this later.",context:"Adiar discussão para depois",portuguese:"Vamos voltar a esse assunto depois.",note:"Expressão corporativa muito americana"},
+    {english:"I'm swamped right now, can we talk later?",context:"Dizer que está muito ocupado",portuguese:"Estou sobrecarregado agora, podemos falar depois?"},
+  ]},
+  {topic:"Restaurante",icon:"🍽️",key:"restaurant",phrases:[
+    {english:"Table for two, please.",context:"Chegando ao restaurante",portuguese:"Mesa para dois, por favor."},
+    {english:"Could I see the menu, please?",context:"Pedindo o cardápio",portuguese:"Posso ver o cardápio, por favor?"},
+    {english:"What do you recommend?",context:"Perguntando ao garçom",portuguese:"O que você recomenda?"},
+    {english:"I'll have the chicken sandwich, please.",context:"Fazendo pedido",portuguese:"Vou querer o sanduíche de frango, por favor."},
+    {english:"Can I get this to go?",context:"Pedindo para viagem",portuguese:"Posso levar isso para viagem?"},
+    {english:"Could we get the check, please?",context:"Pedindo a conta",portuguese:"Poderíamos pedir a conta, por favor?"},
+    {english:"Is the tip included?",context:"Verificando se a gorjeta está inclusa",portuguese:"A gorjeta está incluída?"},
+    {english:"It was delicious, thank you!",context:"Elogiando a refeição",portuguese:"Estava delicioso, obrigada!"},
+  ]},
+  {topic:"Compras",icon:"🛍️",key:"shopping",phrases:[
+    {english:"Do you have this in a different size?",context:"Pedindo outro tamanho",portuguese:"Você tem isso em outro tamanho?"},
+    {english:"I'm just browsing, thank you.",context:"Quando vendedor se aproxima",portuguese:"Estou só olhando, obrigada.",note:"Americanos dizem isso para não serem abordados"},
+    {english:"Can I try this on?",context:"Querendo experimentar roupa",portuguese:"Posso experimentar isso?"},
+    {english:"Do you have a return policy?",context:"Perguntando sobre política de troca",portuguese:"Vocês têm política de devolução?"},
+    {english:"I'd like to return/exchange this.",context:"Devolvendo ou trocando produto",portuguese:"Gostaria de devolver/trocar isso."},
+    {english:"Do you accept credit cards?",context:"Pagamento",portuguese:"Vocês aceitam cartão de crédito?"},
+    {english:"Is there a discount on this?",context:"Perguntando sobre desconto",portuguese:"Tem algum desconto nesse produto?"},
+  ]},
+  {topic:"Aeroporto",icon:"✈️",key:"airport",phrases:[
+    {english:"Where's the check-in counter for [airline]?",context:"Chegando ao aeroporto",portuguese:"Onde fica o balcão de check-in da [companhia]?"},
+    {english:"I have one carry-on and one checked bag.",context:"Informando bagagens",portuguese:"Tenho uma bagagem de mão e uma despachada."},
+    {english:"Is this flight on time?",context:"Verificando horário",portuguese:"Esse voo está no horário?"},
+    {english:"I missed my connection.",context:"Perdeu a conexão",portuguese:"Perdi minha conexão."},
+    {english:"I'd like a window seat, please.",context:"Escolhendo assento",portuguese:"Gostaria de assento na janela, por favor."},
+    {english:"Anything to declare?",context:"Na alfândega (customs)",portuguese:"Tem algo a declarar?"},
+    {english:"I'm here for tourism / business.",context:"Imigração",portuguese:"Estou aqui a turismo / a negócios."},
+  ]},
+  {topic:"Saúde",icon:"🏥",key:"health",phrases:[
+    {english:"I'd like to schedule an appointment.",context:"Marcando consulta",portuguese:"Gostaria de marcar uma consulta."},
+    {english:"I've been feeling under the weather.",context:"Dizendo que não está bem",portuguese:"Não tenho me sentido muito bem.",note:"Under the weather = indisposto"},
+    {english:"I have a headache / stomachache / sore throat.",context:"Descrevendo sintomas",portuguese:"Estou com dor de cabeça / dor de barriga / dor de garganta."},
+    {english:"I'm allergic to penicillin.",context:"Informando alergia",portuguese:"Sou alérgica à penicilina."},
+    {english:"How long should I take this medication?",context:"Sobre medicação",portuguese:"Por quanto tempo devo tomar esse medicamento?"},
+    {english:"Do I need a prescription for this?",context:"Na farmácia",portuguese:"Preciso de receita para isso?"},
+  ]},
+];
+
+// ─────────────────────────────────────────────
+// STATE & STORAGE
+// ─────────────────────────────────────────────
+
+function loadState() {
+  return JSON.parse(localStorage.getItem('ej_state') || 'null') || {
+    cardProgress: {},   // {id: {interval,ease,nextReview,reviews,mastered}}
+    studiedToday: [],
+    lastStudyDate: null,
+    streak: 0,
+    planDone: {},       // {"w-d": true}
+    quizHistory: [],
+    totalStudied: 0
+  };
+}
+function saveState(s) { localStorage.setItem('ej_state', JSON.stringify(s)); }
+
+let STATE = loadState();
+
+function todayStr() { return new Date().toISOString().slice(0,10); }
+
+function checkStreak() {
+  const today = todayStr();
+  if (STATE.lastStudyDate === today) return;
+  const yesterday = new Date(); yesterday.setDate(yesterday.getDate()-1);
+  const ystStr = yesterday.toISOString().slice(0,10);
+  if (STATE.lastStudyDate === ystStr) {
+    STATE.streak = (STATE.streak||0) + 1;
+  } else if (STATE.lastStudyDate !== today) {
+    STATE.streak = STATE.lastStudyDate ? 0 : STATE.streak;
+  }
+  STATE.lastStudyDate = today;
+  STATE.studiedToday = [];
+  saveState(STATE);
+}
+
+// ─────────────────────────────────────────────
+// NAV
+// ─────────────────────────────────────────────
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  tabs.forEach(t => { if (t.textContent.toLowerCase().includes(id.slice(0,4)) ||
+    (id==='dashboard'&&t.textContent==='Dashboard') ||
+    (id==='flashcards'&&t.textContent==='Flashcards') ||
+    (id==='plan'&&t.textContent==='Plano') ||
+    (id==='conversation'&&t.textContent==='Conversação') ||
+    (id==='quiz'&&t.textContent==='Quiz')) t.classList.add('active'); });
+  if (id==='dashboard') renderDashboard();
+  if (id==='flashcards') initFlashcards();
+  if (id==='plan') renderPlan();
+  if (id==='conversation') renderConversation();
+  if (id==='quiz') renderQuiz();
+}
+
+// ─────────────────────────────────────────────
+// DASHBOARD
+// ─────────────────────────────────────────────
+
+function renderDashboard() {
+  checkStreak();
+  const mastered = FLASHCARDS.filter(c => STATE.cardProgress[c.id]?.mastered).length;
+  const pct = Math.round(mastered / FLASHCARDS.length * 100);
+  const planDays = Object.keys(STATE.planDone).length;
+  const planPct = Math.round(planDays / 84 * 100);
+  const quizScores = STATE.quizHistory.map(q => q.score);
+  const bestQuiz = quizScores.length ? Math.max(...quizScores) + '%' : '—';
+  const levels = [{min:0,max:10,label:'A1 — Iniciante'},{min:10,max:25,label:'A1 completo'},{min:25,max:50,label:'A2 — Elementar'},{min:50,max:70,label:'B1 — Intermediário'},{min:70,max:90,label:'B2 — Avançado'},{min:90,max:101,label:'B2+ — Fluente!'}];
+  const lvl = levels.find(l => pct >= l.min && pct < l.max) || levels[levels.length-1];
+  const d = new Date(); const opts = {weekday:'long',year:'numeric',month:'long',day:'numeric'};
+  document.getElementById('dash-date').textContent = d.toLocaleDateString('pt-BR',opts);
+  document.getElementById('dash-streak').textContent = STATE.streak || 0;
+  document.getElementById('dash-total-studied').textContent = STATE.totalStudied || 0;
+  document.getElementById('dash-mastered').textContent = mastered;
+  document.getElementById('dash-total-cards').textContent = FLASHCARDS.length;
+  document.getElementById('dash-pct').textContent = pct + '%';
+  document.getElementById('dash-pct-bar').style.width = pct + '%';
+  document.getElementById('dash-level-label').textContent = 'Nível atual: ' + lvl.label;
+  document.getElementById('dash-plan-pct').textContent = planPct + '%';
+  document.getElementById('dash-plan-days').textContent = planDays + ' de 84 aulas concluídas';
+  document.getElementById('dash-plan-bar').style.width = planPct + '%';
+  document.getElementById('dash-best-quiz').textContent = bestQuiz;
+  document.getElementById('dash-quiz-count').textContent = (STATE.quizHistory.length||0) + ' quizzes realizados';
+}
+
+// ─────────────────────────────────────────────
+// FLASHCARDS
+// ─────────────────────────────────────────────
+
+let fc_level = 'all', fc_topic = 'all', fc_deck = [], fc_idx = 0, fc_flipped = false;
+
+function getDeck() {
+  return FLASHCARDS.filter(c => (fc_level==='all'||c.level===fc_level) && (fc_topic==='all'||c.topic===fc_topic));
+}
+
+function initFlashcards() {
+  fc_deck = getDeck();
+  fc_idx = 0; fc_flipped = false;
+  renderCard();
+}
+
+function setLevelFilter(el, val) {
+  document.querySelectorAll('[data-filter-level]').forEach(b => b.classList.remove('active'));
+  el.classList.add('active'); fc_level = val;
+  initFlashcards();
+}
+function setTopicFilter(el, val) {
+  document.querySelectorAll('[data-filter-topic]').forEach(b => b.classList.remove('active'));
+  el.classList.add('active'); fc_topic = val;
+  initFlashcards();
+}
+
+function renderCard() {
+  const card = fc_deck[fc_idx];
+  const empty = document.getElementById('deck-empty');
+  const wrap = document.getElementById('flashcard-wrap') || document.querySelector('.flashcard-wrap');
+
+  if (!card || fc_deck.length === 0) {
+    document.querySelector('.flashcard-wrap').style.display = 'none';
+    document.getElementById('flip-row').style.display = 'none';
+    document.getElementById('rating-row').style.display = 'none';
+    document.getElementById('fc-progress-info').style.display = 'none';
+    empty.style.display = 'block';
+    return;
+  }
+  document.querySelector('.flashcard-wrap').style.display = 'block';
+  document.getElementById('flip-row').style.display = 'flex';
+  document.getElementById('fc-progress-info').style.display = 'block';
+  empty.style.display = 'none';
+
+  const fc = document.getElementById('the-flashcard');
+  fc.classList.remove('flipped'); fc_flipped = false;
+  document.getElementById('rating-row').style.display = 'none';
+
+  document.getElementById('fc-english').textContent = card.english;
+  document.getElementById('fc-pron').textContent = '[ ' + card.pronunciation + ' ]';
+  document.getElementById('fc-level-badge').textContent = card.level;
+  document.getElementById('fc-level-badge2').textContent = card.level;
+  document.getElementById('fc-topic-badge').textContent = topicLabel(card.topic);
+  document.getElementById('fc-portuguese').textContent = card.portuguese;
+  document.getElementById('fc-example').innerHTML = '<strong>Exemplo:</strong> ' + card.example;
+  document.getElementById('fc-notes').textContent = card.notes || '';
+  document.getElementById('fc-current').textContent = fc_idx + 1;
+  document.getElementById('fc-total').textContent = fc_deck.length;
+}
+
+function topicLabel(t) {
+  const m = {greetings:'Saudações',everyday:'Cotidiano',food:'Comida',work:'Trabalho',idioms:'Idioms',travel:'Viagem',health:'Saúde',emotions:'Emoções'};
+  return m[t] || t;
+}
+
+function flipCard() {
+  const fc = document.getElementById('the-flashcard');
+  fc_flipped = !fc_flipped;
+  fc.classList.toggle('flipped', fc_flipped);
+  document.getElementById('rating-row').style.display = fc_flipped ? 'flex' : 'none';
+}
+
+function rateCard(rating) {
+  const card = fc_deck[fc_idx];
+  if (!card) return;
+  let p = STATE.cardProgress[card.id] || {interval:1, ease:2.5, reviews:0, mastered:false, nextReview: todayStr()};
+  p.reviews++;
+  if (rating === 'easy') { p.interval = Math.round(p.interval * p.ease * 1.3); p.ease = Math.min(3.5, p.ease + 0.1); if (p.reviews >= 3) p.mastered = true; }
+  else if (rating === 'medium') { p.interval = Math.round(p.interval * p.ease); }
+  else { p.interval = Math.max(1, Math.round(p.interval * 0.7)); p.ease = Math.max(1.3, p.ease - 0.2); p.mastered = false; }
+  const next = new Date(); next.setDate(next.getDate() + p.interval);
+  p.nextReview = next.toISOString().slice(0,10);
+  STATE.cardProgress[card.id] = p;
+  if (!STATE.studiedToday.includes(card.id)) { STATE.studiedToday.push(card.id); STATE.totalStudied++; }
+  STATE.lastStudyDate = todayStr();
+  if (!STATE.streak) STATE.streak = 1;
+  saveState(STATE);
+  fc_idx++;
+  if (fc_idx >= fc_deck.length) {
+    document.querySelector('.flashcard-wrap').style.display = 'none';
+    document.getElementById('flip-row').style.display = 'none';
+    document.getElementById('rating-row').style.display = 'none';
+    document.getElementById('fc-progress-info').style.display = 'none';
+    document.getElementById('deck-empty').style.display = 'block';
+    showToast('🎉 Deck concluído! Ótimo trabalho!', 'success');
+    return;
+  }
+  renderCard();
+}
+
+function nextCard() { if (fc_idx < fc_deck.length - 1) { fc_idx++; renderCard(); } }
+function prevCard() { if (fc_idx > 0) { fc_idx--; renderCard(); } }
+function resetDeck() {
+  fc_deck = getDeck(); fc_idx = 0; fc_flipped = false;
+  document.querySelector('.flashcard-wrap').style.display = 'block';
+  document.getElementById('flip-row').style.display = 'flex';
+  document.getElementById('fc-progress-info').style.display = 'block';
+  document.getElementById('deck-empty').style.display = 'none';
+  renderCard();
+}
+
+// ─────────────────────────────────────────────
+// STUDY PLAN
+// ─────────────────────────────────────────────
+
+function renderPlan() {
+  const container = document.getElementById('plan-weeks');
+  const done = STUDY_PLAN.flatMap((w,wi) => w.days.map((_,di) => STATE.planDone[`${wi}-${di}`] ? 1 : 0)).reduce((a,b)=>a+b,0);
+  document.getElementById('plan-done-count').textContent = done;
+  container.innerHTML = '';
+  STUDY_PLAN.forEach((week, wi) => {
+    const weekDone = week.days.filter((_,di) => STATE.planDone[`${wi}-${di}`]).length;
+    const div = document.createElement('div');
+    div.className = 'week-card';
+    const levelColors = {A1:'#1e3a6e',A2:'#1a3a2a',B1:'#2d1b4e',B2:'#3a1e0f'};
+    const levelText = {A1:'#93c5fd',A2:'#86efac',B1:'#c4b5fd',B2:'#fdba74'};
+    const lc = levelColors[week.level_tag]||'#1e2740';
+    const lt = levelText[week.level_tag]||'#94a3b8';
+    div.innerHTML = `
+      <div class="week-header" onclick="toggleWeek(${wi})">
+        <div class="week-title-wrap">
+          <span class="week-num" style="background:${lc};color:${lt}">${week.level_tag} · ${week.title}</span>
+          <div>
+            <div class="week-title">${week.theme}</div>
+            <div class="week-theme">${weekDone}/${week.days.length} aulas concluídas</div>
+          </div>
+        </div>
+        <div class="week-progress-wrap">
+          <div style="width:60px;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden">
+            <div style="height:100%;border-radius:3px;background:${lt};width:${Math.round(weekDone/week.days.length*100)}%"></div>
+          </div>
+          <span id="week-arrow-${wi}" style="font-size:12px;color:var(--text-dim)">▼</span>
+        </div>
+      </div>
+      <div class="week-body" id="week-body-${wi}">
+        ${week.days.map((day,di) => {
+          const key = `${wi}-${di}`;
+          const isDone = !!STATE.planDone[key];
+          const typeClass = 'type-'+day.type;
+          const typeLabels = {vocabulary:'Vocabulário',grammar:'Gramática',conversation:'Conversação',review:'Revisão',listening:'Listening'};
+          return `<div class="day-row">
+            <div class="day-check ${isDone?'done':''}" onclick="toggleDay(${wi},${di})" title="Marcar como concluído"></div>
+            <div class="day-info">
+              <div class="day-title" style="${isDone?'text-decoration:line-through;color:var(--text-dim)':''}">${day.title}</div>
+              <div class="day-meta">
+                <span class="type-badge ${typeClass}">${typeLabels[day.type]||day.type}</span>
+                ${day.duration ? `<span>${day.duration} min</span>` : ''}
+              </div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function toggleWeek(wi) {
+  const body = document.getElementById('week-body-'+wi);
+  const arrow = document.getElementById('week-arrow-'+wi);
+  body.classList.toggle('open');
+  arrow.textContent = body.classList.contains('open') ? '▲' : '▼';
+}
+
+function toggleDay(wi, di) {
+  const key = `${wi}-${di}`;
+  STATE.planDone[key] = !STATE.planDone[key];
+  saveState(STATE);
+  renderPlan();
+  if (STATE.planDone[key]) showToast('✅ Aula concluída!', 'success');
+}
+
+// ─────────────────────────────────────────────
+// CONVERSATION
+// ─────────────────────────────────────────────
+
+let conv_topic = CONVERSATIONS[0].key;
+
+function renderConversation() {
+  const tabs = document.getElementById('conv-tabs');
+  tabs.innerHTML = CONVERSATIONS.map(c => `
+    <button class="topic-tab ${c.key===conv_topic?'active':''}" onclick="setConvTopic('${c.key}')">${c.icon} ${c.topic}</button>
+  `).join('');
+  renderPhrases();
+}
+
+function setConvTopic(key) {
+  conv_topic = key;
+  document.querySelectorAll('.topic-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.topic-tab').forEach(t => { if (t.textContent.includes(CONVERSATIONS.find(c=>c.key===key)?.icon)) t.classList.add('active'); });
+  renderPhrases();
+}
+
+function renderPhrases() {
+  const topic = CONVERSATIONS.find(c => c.key === conv_topic);
+  const list = document.getElementById('conv-phrases');
+  if (!topic) return;
+  list.innerHTML = topic.phrases.map((p,i) => `
+    <div class="phrase-card" onclick="togglePhrase(this)">
+      <div class="phrase-english">${p.english}</div>
+      <div class="phrase-context">${p.context}</div>
+      <div class="phrase-portuguese">🇧🇷 ${p.portuguese}${p.note ? `<div class="phrase-note">💡 ${p.note}</div>` : ''}</div>
+    </div>
+  `).join('');
+}
+
+function togglePhrase(el) {
+  el.querySelector('.phrase-portuguese').classList.toggle('visible');
+}
+
+// ─────────────────────────────────────────────
+// QUIZ
+// ─────────────────────────────────────────────
+
+let quiz_questions = [], quiz_idx = 0, quiz_score = 0, quiz_answered = false;
+
+function buildQuizQuestions() {
+  const pool = [...FLASHCARDS].sort(() => Math.random() - 0.5).slice(0, 10);
+  return pool.map(card => {
+    const distractors = FLASHCARDS.filter(c => c.id !== card.id && c.level === card.level)
+      .sort(() => Math.random() - 0.5).slice(0,3).map(c => c.portuguese);
+    while (distractors.length < 3) {
+      const extra = FLASHCARDS.filter(c => c.id !== card.id).sort(() => Math.random()-.5)[0];
+      if (!distractors.includes(extra.portuguese)) distractors.push(extra.portuguese);
+    }
+    const options = [...distractors, card.portuguese].sort(() => Math.random() - 0.5);
+    return { card, options, correct: card.portuguese };
+  });
+}
+
+function renderQuiz() {
+  const area = document.getElementById('quiz-area');
+  if (quiz_questions.length === 0) {
+    area.innerHTML = `
+      <div class="quiz-card" style="text-align:center;padding:2.5rem">
+        <div style="font-size:3rem;margin-bottom:1rem">🎯</div>
+        <h3 style="font-size:1.2rem;margin-bottom:.5rem">Pronto para testar?</h3>
+        <p style="color:var(--text-muted);font-size:14px;margin-bottom:1.5rem">10 perguntas de vocabulário aleatórias</p>
+        ${STATE.quizHistory.length ? renderQuizHistory() : ''}
+        <button class="btn btn-primary" onclick="startQuiz()">Começar Quiz</button>
+      </div>`;
+    return;
+  }
+  renderQuizQuestion();
+}
+
+function renderQuizHistory() {
+  const last5 = STATE.quizHistory.slice(-5).reverse();
+  return `<div class="quiz-history">
+    <div class="history-title">Histórico recente</div>
+    ${last5.map(q => `<div class="history-row"><span>${q.date}</span><span style="color:${q.score>=70?'var(--green)':q.score>=50?'var(--gold)':'var(--red-light)'}">${q.score}%</span></div>`).join('')}
+  </div>`;
+}
+
+function startQuiz() {
+  quiz_questions = buildQuizQuestions();
+  quiz_idx = 0; quiz_score = 0; quiz_answered = false;
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const area = document.getElementById('quiz-area');
+  if (quiz_idx >= quiz_questions.length) { renderQuizResult(); return; }
+  const q = quiz_questions[quiz_idx];
+  area.innerHTML = `
+    <div class="quiz-card">
+      <div class="quiz-counter">Pergunta <strong>${quiz_idx+1}</strong> de ${quiz_questions.length}</div>
+      <div style="margin-bottom:.25rem"><span style="font-size:11px;color:var(--text-dim);font-weight:600;text-transform:uppercase">Qual é a tradução de:</span></div>
+      <div class="quiz-question">${q.card.english}</div>
+      <div class="quiz-sub">[ ${q.card.pronunciation} ]</div>
+      <div class="quiz-options">
+        ${q.options.map(opt => `<button class="quiz-option" onclick="answerQuiz(this,'${opt.replace(/'/g,"\\'")}','${q.correct.replace(/'/g,"\\'")}')">${opt}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>`;
+}
+
+function answerQuiz(btn, chosen, correct) {
+  if (document.querySelectorAll('.quiz-option[disabled]').length) return;
+  document.querySelectorAll('.quiz-option').forEach(b => { b.disabled = true; });
+  const fb = document.getElementById('quiz-feedback');
+  const isCorrect = chosen === correct;
+  if (isCorrect) {
+    btn.classList.add('correct');
+    quiz_score++;
+    fb.textContent = '✅ Correto! Muito bem!';
+    fb.className = 'quiz-feedback visible ok';
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.quiz-option').forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+    fb.textContent = `❌ A resposta correta era: "${correct}"`;
+    fb.className = 'quiz-feedback visible bad';
+  }
+  setTimeout(() => { quiz_idx++; renderQuizQuestion(); }, 1500);
+}
+
+function renderQuizResult() {
+  const pct = Math.round(quiz_score / quiz_questions.length * 100);
+  const area = document.getElementById('quiz-area');
+  const emoji = pct >= 80 ? '🎉' : pct >= 60 ? '👍' : '💪';
+  const msg = pct >= 80 ? 'Excelente! Continue assim!' : pct >= 60 ? 'Bom trabalho! Continue praticando.' : 'Continue estudando, você vai melhorar!';
+  STATE.quizHistory.push({ date: new Date().toLocaleDateString('pt-BR'), score: pct, correct: quiz_score, total: quiz_questions.length });
+  saveState(STATE);
+  area.innerHTML = `
+    <div class="quiz-card quiz-result">
+      <div style="font-size:3rem;margin-bottom:.5rem">${emoji}</div>
+      <div class="quiz-score-big">${pct}%</div>
+      <div class="quiz-score-label">${quiz_score} de ${quiz_questions.length} corretas<br><small style="color:var(--text-dim)">${msg}</small></div>
+      ${renderQuizHistory()}
+      <button class="btn btn-primary" onclick="quiz_questions=[];startQuiz()">Tentar novamente</button>
+      <button class="btn btn-outline" style="margin-left:.5rem" onclick="quiz_questions=[];renderQuiz()">Ver histórico</button>
+    </div>`;
+  quiz_questions = [];
+}
+
+// ─────────────────────────────────────────────
+// TOAST
+// ─────────────────────────────────────────────
+
+function showToast(msg, type='info') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+
+checkStreak();
+renderDashboard();
+</script>
+</body>
+</html>
